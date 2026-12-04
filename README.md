@@ -16,6 +16,15 @@ make install
 
 That links `global/CLAUDE.md` to `~/.claude/CLAUDE.md` and links the repo to `~/.claude/skills/llm-conf`, where Claude Code loads it in place as the `llm-conf@skills-dir` plugin. Edits apply in the next session, or after `/reload-plugins` in a running one. `make status` shows the links, `make clean` removes them, and `make validate` checks the manifests.
 
+Commits to this repo pass a gitleaks hook set in `.pre-commit-config.yaml`. Install `pre-commit` once per machine and turn the hook on in the clone. The hook builds gitleaks itself on the first commit.
+
+```bash
+brew install pre-commit    # or: pipx install pre-commit
+pre-commit install
+```
+
+Rule 11 in `global/CLAUDE.md` has the agent add the same hook to every repo before its first commit there, so `pre-commit` needs to be on your `PATH` on every machine that uses these rules.
+
 On any other machine, install the plugin from GitHub and link the rules from a clone.
 
 ```bash
