@@ -35,7 +35,7 @@ Never add Claude attribution anywhere: no `Co-Authored-By: Claude` trailer, no "
 After an implement and review cycle, end with the `report` skill's format, including the count of agents involved by role.
 
 ## 10. Conserve only near a usage limit
-Use the session's normal model and effort. Only near a 5-hour or weekly limit, follow the `model-routing` skill. The `analyst` (Haiku) and `reviewer` (Opus) agents keep their pinned models as a role default.
+Use the session's normal model and effort. Only near a 5-hour or weekly limit, follow the `model-routing` skill. The `analyst` (Haiku), `reviewer` (Opus) and `tester` (Sonnet) agents keep their pinned models as a role default.
 
 ## 11. Gitleaks on every commit
 Every commit passes a gitleaks pre-commit hook. Before the first commit in a repo, check `.pre-commit-config.yaml` for the `gitleaks/gitleaks` hook. If it is missing, add it at the latest release, run `pre-commit install`, and make sure `.gitignore` and `.dockerignore` both list `.env`. When the hook blocks a commit, remove the secret and commit again; never bypass it with `--no-verify`.

@@ -25,7 +25,7 @@ The file holds these sections, in order:
    <path>  (new | modify | delete)
      - <exact change, e.g. "add parse_window(rows) -> Window">
    ```
-4. **Tests**: the seams under test (see the `tdd` skill), what each catches, and which tests are added or changed. Prefer real dependencies over mocks. For a refactor, sequence the tests first and confirm they pass before any code changes.
+4. **Tests**: the seams under test (see the `tdd` skill), what each catches, and which tests are added or changed. Prefer real dependencies over mocks. For a refactor, sequence the tests first and confirm they pass before any code changes. For each seam, name the interface the test calls (function, command or endpoint, with its signature), give at least one worked example with concrete inputs and expected outputs taken from the spec or another known-good source, say whether the behavior is new or already exists, and name the test command. The `tester` agent writes acceptance tests from this section alone.
 5. **Steps**: ordered, each with its check.
    ```
    1. <step> → check: <command or observation>
