@@ -32,7 +32,7 @@ Typed skills run only when you type them, and the agent suggests them when they 
 | Skill | Mode | Use |
 |---|---|---|
 | `plan` | typed | Grill, then write a reviewed `*_PLAN.md` at the repo root, gitignored by default. Type `/llm-conf:plan`, since `/plan` is a Claude Code built-in |
-| `implement` | typed | Build a plan step by step with `tdd`, run every check, loop `code-review` until only nits, report, commit |
+| `implement` | typed | Build a plan step by step with `tdd` against acceptance tests from an independent `tester` agent, run every check, loop `code-review` until only nits, report, commit |
 | `implement-spec` | typed | Build a ticketed spec with parallel agents on one integration branch |
 | `to-spec` | typed | Turn the conversation into a spec on the issue tracker |
 | `to-tickets` | typed | Split a plan or spec into tickets with blocking links |
@@ -60,7 +60,7 @@ Typed skills run only when you type them, and the agent suggests them when they 
 | `markitdown` | automatic | Read PDF, Office, image, audio and video files with local tools |
 | `git-guardrails` | automatic | Add permission rules that ask you before `git push`, `reset --hard` and other destructive commands |
 
-The `analyst` agent runs on Haiku for cheap scans and summaries. The `reviewer` agent runs on Opus and does the reviews in `plan` and `code-review`.
+The `analyst` agent runs on Haiku for cheap scans and summaries. The `reviewer` agent runs on Opus and does the reviews in `plan` and `code-review`. The `tester` agent runs on Sonnet and, inside `implement`, writes acceptance tests from the plan without reading the code.
 
 After a compaction or `claude --continue`, the plugin's `SessionStart` hook prints the repo's handoff file back into context. Auto-compaction keeps Claude Code's default threshold.
 
