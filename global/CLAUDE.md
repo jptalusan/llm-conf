@@ -37,6 +37,9 @@ After an implement and review cycle, end with the `report` skill's format, inclu
 ## 10. Conserve only near a usage limit
 Use the session's normal model and effort. Only near a 5-hour or weekly limit, follow the `model-routing` skill. The `analyst` (Haiku) and `reviewer` (Opus) agents keep their pinned models as a role default.
 
+## 11. Gitleaks on every commit
+Every commit passes a gitleaks pre-commit hook. Before the first commit in a repo, check `.pre-commit-config.yaml` for the `gitleaks/gitleaks` hook. If it is missing, add it at the latest release, run `pre-commit install`, and make sure `.gitignore` and `.dockerignore` both list `.env`. When the hook blocks a commit, remove the secret and commit again; never bypass it with `--no-verify`.
+
 ## Compact Instructions
 When compacting, keep the user's goal and preferences stated this session, every finding with its source file, each running job with its machine, log path and completion marker, open decisions awaiting the user, and the next steps in order. Point to the handoff file and the project memory as the record. Drop tool output and file contents that are already on disk.
 
