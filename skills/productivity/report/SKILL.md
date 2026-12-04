@@ -1,6 +1,6 @@
 ---
 name: report
-description: Emit a succinct end-of-task report after an implement and review cycle. Dense and lossless: changed interfaces, files, deviations from the plan, checks run, review rounds, follow-ups, and how many agents were involved by role. Use to close out any coding, PR or issue task.
+description: "Emit a succinct end-of-task report after an implement and review cycle. Dense and lossless: changed interfaces, files, deviations from the plan, checks run, review rounds, follow-ups, and how many agents were involved by role. Use to close out any coding, PR or issue task."
 ---
 
 # Report
